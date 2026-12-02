@@ -1,1 +1,375 @@
 
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#070b19">
+
+<title>SORENA — Beyond the Stars</title>
+<meta name="description" content="A dream of exploring the universe through a telescope. Support SORENA.">
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+ background:#070b19;color:#f5f1ff;
+ font-family:Arial,sans-serif;line-height:1.7;
+ overflow-x:hidden
+}
+a{color:inherit;text-decoration:none}
+
+nav{
+ display:flex;justify-content:space-between;
+ align-items:center;padding:18px 7%;
+ border-bottom:1px solid #ffffff20;
+ background:#080d20ee;
+ position:sticky;top:0;z-index:10;
+ backdrop-filter:blur(15px)
+}
+.logo{
+ color:#e7ce94;font-size:25px;
+ letter-spacing:6px;font-weight:bold
+}
+nav a{font-size:12px;color:#e5d19c;letter-spacing:1px}
+
+.hero{
+ min-height:88vh;display:flex;
+ align-items:center;justify-content:center;
+ text-align:center;padding:50px 20px;
+ position:relative;overflow:hidden;
+ background:radial-gradient(ellipse at center,
+ #39316c 0%,#151b3d 40%,#070b19 80%)
+}
+.stars,.stars:before,.stars:after{
+ position:absolute;inset:0;content:"";
+ background-image:
+ radial-gradient(2px 2px at 20% 30%,#fff,transparent),
+ radial-gradient(1px 1px at 70% 20%,#fff,transparent),
+ radial-gradient(2px 2px at 85% 70%,#d8caff,transparent),
+ radial-gradient(1px 1px at 40% 80%,#fff,transparent),
+ radial-gradient(2px 2px at 55% 15%,#fff,transparent);
+ background-size:250px 250px;
+ animation:twinkle 8s linear infinite
+}
+.stars:before{transform:translate(80px,50px);opacity:.5}
+.stars:after{transform:translate(-50px,100px);opacity:.3}
+
+@keyframes twinkle{
+ 0%,100%{opacity:.5}
+ 50%{opacity:1}
+}
+.hero-content{position:relative;z-index:2}
+.eyebrow{
+ color:#d8c28d;letter-spacing:6px;
+ font-size:12px;text-transform:uppercase
+}
+h1{
+ font-size:clamp(55px,13vw,110px);
+ letter-spacing:14px;margin:18px 0;
+ color:#f6e8c6;text-shadow:0 0 35px #9383ff
+}
+.hero h2{color:#ddd8f5;font-size:clamp(20px,4vw,30px);font-weight:400}
+.hero p{color:#c0bedb;margin-top:18px}
+
+.gold{
+ display:inline-block;margin-top:25px;
+ padding:13px 30px;border-radius:30px;
+ border:1px solid #c9aa69;color:#ead6a6;
+ transition:.3s;letter-spacing:1px;font-size:12px
+}
+.gold:hover{background:#c9aa69;color:#080b1b}
+
+section{padding:85px 8%}
+.section-title{
+ color:#e4cd94;font-size:30px;
+ text-align:center;margin-bottom:18px
+}
+.intro{max-width:780px;margin:auto;text-align:center}
+.intro p{color:#c3c4d8;margin:15px 0}
+
+.gallery{
+ display:grid;grid-template-columns:repeat(2,1fr);
+ gap:28px;max-width:1150px;margin:55px auto 0
+}
+.planet{
+ background:#11182d;border:1px solid #ffffff17;
+ border-radius:17px;overflow:hidden;transition:.4s
+}
+.planet:hover{
+ transform:translateY(-7px);
+ border-color:#c9aa69;
+ box-shadow:0 12px 40px #0008
+}
+.planet img{
+ width:100%;height:260px;object-fit:cover;
+ display:block;background:#090e20
+}
+.planet-info{padding:22px}
+.planet h3{font-size:23px;color:#e5d19c;margin-bottom:8px}
+.planet p{color:#c2c4d8;font-size:14px}
+.tag{
+ display:inline-block;margin-top:12px;
+ color:#d7c18d;font-size:11px;letter-spacing:2px
+}
+
+.moons-heading{
+ text-align:center;margin:75px auto 0;
+ max-width:750px
+}
+.moons-heading p{color:#bfc2d8;margin-top:12px}
+
+.dream{
+ background:linear-gradient(140deg,#171936,#101629);
+ border-top:1px solid #ffffff12;
+ border-bottom:1px solid #ffffff12
+}
+.dream-inner{max-width:850px;margin:auto;text-align:center}
+.dream p{color:#c7c7dc;margin:15px 0}
+.quote{color:#e5d19c;font-size:22px;margin-top:25px;font-style:italic}
+
+.donation{
+ max-width:750px;margin:40px auto 0;
+ padding:38px 22px;text-align:center;
+ border:1px solid #a58c5b;border-radius:18px;
+ background:#10162b;box-shadow:0 0 40px #c9aa6910
+}
+.donation h3{font-size:27px;color:#e5d19c}
+.donation p{color:#c3c5d9;margin:12px 0}
+.status{
+ color:#d8c28d;font-size:12px;
+ letter-spacing:2px;margin-top:20px
+}
+footer{
+ padding:35px 15px;text-align:center;
+ color:#9295b2;font-size:13px;
+ border-top:1px solid #ffffff15
+}
+footer span{color:#d6bd83}
+
+@media(max-width:700px){
+ .gallery{grid-template-columns:1fr}
+ section{padding:65px 7%}
+ nav{padding:16px 5%}
+ nav a{font-size:10px}
+ h1{letter-spacing:7px}
+ .planet img{height:230px}
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+ <div class="logo">SORENA</div>
+ <a href="#support">SUPPORT THE DREAM ✦</a>
+</nav>
+
+<header class="hero">
+ <div class="stars"></div>
+ <div class="hero-content">
+  <div class="eyebrow">A JOURNEY INTO THE UNKNOWN</div>
+  <h1>SORENA</h1>
+  <h2>A Dream Beyond the Stars</h2>
+  <p>One dream. One telescope. An endless universe.</p>
+  <a class="gold" href="#dream">DISCOVER OUR DREAM</a>
+ </div>
+</header>
+
+<section id="dream">
+ <div class="intro">
+  <h2 class="section-title">Our Dream</h2>
+  <p>
+   SORENA is a personal Bitcoin donation project
+   created to make a dream come true:
+   exploring the universe through a telescope.
+  </p>
+  <p>
+   From the Moon to distant galaxies,
+   every contribution brings this dream
+   one step closer.
+  </p>
+ </div>
+
+ <div class="gallery">
+
+  <article class="planet">
+   <img
+    src="https://photojournal.jpl.nasa.gov/jpeg/PIA15416.jpg"
+    alt="Andromeda Galaxy"
+    loading="lazy">
+   <div class="planet-info">
+    <h3>Andromeda Galaxy</h3>
+    <p>
+     Our magnificent galactic neighbor,
+     approximately 2.5 million light-years away.
+    </p>
+    <span class="tag">M31 · DEEP SPACE</span>
+   </div>
+  </article>
+
+  <article class="planet">
+   <img
+    src="https://images-assets.nasa.gov/image/AS08-12-2052/AS08-12-2052~orig.jpg"
+    alt="The Moon"
+    loading="lazy">
+   <div class="planet-info">
+    <h3>The Moon</h3>
+    <p>
+     Ancient craters, mountains and mysterious
+     landscapes waiting to be explored.
+    </p>
+    <span class="tag">LUNAR EXPLORATION</span>
+   </div>
+  </article>
+
+  <article class="planet">
+   <img
+    src="https://photojournal.jpl.nasa.gov/jpeg/PIA05421.jpg"
+    alt="Saturn and its rings"
+    loading="lazy">
+   <div class="planet-info">
+    <h3>Saturn</h3>
+    <p>
+     A world of magnificent rings,
+     distant moons and breathtaking beauty.
+    </p>
+    <span class="tag">THE RINGED PLANET</span>
+   </div>
+  </article>
+
+  <article class="planet">
+   <img
+    src="https://photojournal.jpl.nasa.gov/jpeg/PIA23606.jpg"
+    alt="Jupiter Great Red Spot"
+    loading="lazy">
+   <div class="planet-info">
+    <h3>Jupiter</h3>
+    <p>
+     A giant world of swirling clouds,
+     powerful storms and the Great Red Spot.
+    </p>
+    <span class="tag">THE GAS GIANT</span>
+   </div>
+  </article>
+
+ </div>
+
+ <div class="moons-heading">
+  <h2 class="section-title">The Four Galilean Moons</h2>
+  <p>
+   Four extraordinary worlds orbiting Jupiter.
+   Each one holds a different mystery.
+  </p>
+ </div>
+
+ <div class="gallery">
+
+  <article class="planet">
+   <img
+    src="https://photojournal.jpl.nasa.gov/jpeg/PIA01064.jpg"
+    alt="Io moon"
+    loading="lazy">
+   <div class="planet-info">
+    <h3>Io</h3>
+    <p>
+     A volcanic world with powerful eruptions
+     and a surface shaped by fire.
+    </p>
+    <span class="tag">THE VOLCANIC MOON</span>
+   </div>
+  </article>
+
+  <article class="planet">
+   <img
+    src="https://photojournal.jpl.nasa.gov/jpeg/PIA09246.jpg"
+    alt="Europa moon"
+    loading="lazy">
+   <div class="planet-info">
+    <h3>Europa</h3>
+    <p>
+     An icy world that may hide a vast
+     ocean beneath its frozen surface.
+    </p>
+    <span class="tag">THE HIDDEN OCEAN</span>
+   </div>
+  </article>
+
+  <article class="planet">
+   <img
+    src="https://photojournal.jpl.nasa.gov/jpeg/PIA02252.jpg"
+    alt="Ganymede moon"
+    loading="lazy">
+   <div class="planet-info">
+    <h3>Ganymede</h3>
+    <p>
+     The largest moon in our solar system,
+     even bigger than the planet Mercury.
+    </p>
+    <span class="tag">THE GIANT MOON</span>
+   </div>
+  </article>
+
+  <article class="planet">
+   <img
+    src="https://photojournal.jpl.nasa.gov/jpeg/PIA02253.jpg"
+    alt="Callisto moon"
+    loading="lazy">
+   <div class="planet-info">
+    <h3>Callisto</h3>
+    <p>
+     An ancient world covered in countless
+     impact craters and icy landscapes.
+    </p>
+    <span class="tag">THE ANCIENT WORLD</span>
+   </div>
+  </article>
+
+ </div>
+</section>
+
+<section class="dream">
+ <div class="dream-inner">
+  <h2 class="section-title">A Universe of Possibilities</h2>
+  <p>
+   Every star tells a story.
+   Every planet holds a mystery.
+   And every journey begins with a dream.
+  </p>
+  <div class="quote">
+   "Look up. The universe is waiting."
+  </div>
+ </div>
+</section>
+
+<section id="support">
+ <div class="donation">
+  <h3>Support SORENA</h3>
+  <p>
+   Help make this dream of exploring the universe
+   through a telescope a reality.
+  </p>
+  <p>
+   Every contribution, no matter its size,
+   brings the dream closer.
+  </p>
+  <div class="status">
+   BITCOIN & LIGHTNING DONATIONS
+  </div>
+  <p>
+   Official donation options are being prepared.
+   Please check back soon.
+  </p>
+  <a class="gold" href="#dream">EXPLORE THE DREAM</a>
+ </div>
+</section>
+
+<footer>
+ SORENA © 2026<br>
+ <span>A Dream Beyond the Stars</span><br>
+ Astronomy imagery credits: NASA / ESA / JPL
+</footer>
+
+</body>
+</html>
