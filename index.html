@@ -7,394 +7,613 @@
 <meta name="theme-color" content="#070b19">
 
 <title>SORENA — Beyond the Stars</title>
-<meta name="description" content="A dream of exploring the universe through a telescope. Support SORENA.">
+
+<meta name="description" content="SORENA — A dream of exploring the universe through a telescope. Discover galaxies, Saturn, the Moon and Jupiter's moons.">
 
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{
- background:#070b19;color:#f5f1ff;
- font-family:Arial,sans-serif;line-height:1.7;
- overflow-x:hidden
-}
-a{color:inherit;text-decoration:none}
-
-nav{
- display:flex;justify-content:space-between;
- align-items:center;padding:18px 7%;
- border-bottom:1px solid #ffffff20;
- background:#080d20ee;
- position:sticky;top:0;z-index:10;
- backdrop-filter:blur(15px)
-}
-.logo{
- color:#e7ce94;font-size:25px;
- letter-spacing:6px;font-weight:bold
-}
-nav a{font-size:12px;color:#e5d19c;letter-spacing:1px}
-
-.hero{
- min-height:88vh;display:flex;
- align-items:center;justify-content:center;
- text-align:center;padding:50px 20px;
- position:relative;overflow:hidden;
- background:radial-gradient(ellipse at center,
- #39316c 0%,#151b3d 40%,#070b19 80%)
-}
-.stars,.stars:before,.stars:after{
- position:absolute;inset:0;content:"";
- background-image:
- radial-gradient(2px 2px at 20% 30%,#fff,transparent),
- radial-gradient(1px 1px at 70% 20%,#fff,transparent),
- radial-gradient(2px 2px at 85% 70%,#d8caff,transparent),
- radial-gradient(1px 1px at 40% 80%,#fff,transparent),
- radial-gradient(2px 2px at 55% 15%,#fff,transparent);
- background-size:250px 250px;
- animation:twinkle 8s linear infinite
-}
-.stars:before{transform:translate(80px,50px);opacity:.5}
-.stars:after{transform:translate(-50px,100px);opacity:.3}
-
-@keyframes twinkle{
- 0%,100%{opacity:.5}
- 50%{opacity:1}
-}
-.hero-content{position:relative;z-index:2}
-.eyebrow{
- color:#d8c28d;letter-spacing:6px;
- font-size:12px;text-transform:uppercase
-}
-h1{
- font-size:clamp(55px,13vw,110px);
- letter-spacing:14px;margin:18px 0;
- color:#f6e8c6;text-shadow:0 0 35px #9383ff
-}
-.hero h2{color:#ddd8f5;font-size:clamp(20px,4vw,30px);font-weight:400}
-.hero p{color:#c0bedb;margin-top:18px}
-
-.gold{
- display:inline-block;margin-top:25px;
- padding:13px 30px;border-radius:30px;
- border:1px solid #c9aa69;color:#ead6a6;
- transition:.3s;letter-spacing:1px;font-size:12px
-}
-.gold:hover{background:#c9aa69;color:#080b1b}
-
-section{padding:85px 8%}
-.section-title{
- color:#e4cd94;font-size:30px;
- text-align:center;margin-bottom:18px
-}
-.intro{max-width:780px;margin:auto;text-align:center}
-.intro p{color:#c3c4d8;margin:15px 0}
-
-.gallery{
- display:grid;grid-template-columns:repeat(2,1fr);
- gap:28px;max-width:1150px;margin:55px auto 0
-}
-.planet{
- background:#11182d;border:1px solid #ffffff17;
- border-radius:17px;overflow:hidden;transition:.4s
-}
-.planet:hover{
- transform:translateY(-7px);
- border-color:#c9aa69;
- box-shadow:0 12px 40px #0008
-}
-.planet img{
- width:100%;height:260px;object-fit:cover;
- display:block;background:#090e20
-}
-.planet-info{padding:22px}
-.planet h3{font-size:23px;color:#e5d19c;margin-bottom:8px}
-.planet p{color:#c2c4d8;font-size:14px}
-.tag{
- display:inline-block;margin-top:12px;
- color:#d7c18d;font-size:11px;letter-spacing:2px
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
 }
 
-.moons-heading{
- text-align:center;margin:75px auto 0;
- max-width:750px
+html {
+  scroll-behavior: smooth;
 }
-.moons-heading p{color:#bfc2d8;margin-top:12px}
 
-.dream{
- background:linear-gradient(140deg,#171936,#101629);
- border-top:1px solid #ffffff12;
- border-bottom:1px solid #ffffff12
+body {
+  background: #070b19;
+  color: #eef2ff;
+  font-family: Arial, Helvetica, sans-serif;
+  line-height: 1.7;
 }
-.dream-inner{max-width:850px;margin:auto;text-align:center}
-.dream p{color:#c7c7dc;margin:15px 0}
-.quote{color:#e5d19c;font-size:22px;margin-top:25px;font-style:italic}
 
-.donation{
- max-width:750px;margin:40px auto 0;
- padding:38px 22px;text-align:center;
- border:1px solid #a58c5b;border-radius:18px;
- background:#10162b;box-shadow:0 0 40px #c9aa6910
+a {
+  color: inherit;
+  text-decoration: none;
 }
-.donation h3{font-size:27px;color:#e5d19c}
-.donation p{color:#c3c5d9;margin:12px 0}
-.status{
- color:#d8c28d;font-size:12px;
- letter-spacing:2px;margin-top:20px
-}
-footer{
- padding:35px 15px;text-align:center;
- color:#9295b2;font-size:13px;
- border-top:1px solid #ffffff15
-}
-footer span{color:#d6bd83}
 
-@media(max-width:700px){
- .gallery{grid-template-columns:1fr}
- section{padding:65px 7%}
- nav{padding:16px 5%}
- nav a{font-size:10px}
- h1{letter-spacing:7px}
- .planet img{height:230px}
+header {
+  min-height: 420px;
+  padding: 70px 20px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  background:
+    radial-gradient(ellipse at 50% 100%,
+    #253b70 0%, transparent 55%),
+    radial-gradient(circle at 20% 20%,
+    #253052 0%, transparent 35%),
+    linear-gradient(140deg, #090e24, #030611);
+  border-bottom: 1px solid #293454;
+}
+
+.logo {
+  color: #d7c58c;
+  font-size: clamp(42px, 9vw, 75px);
+  letter-spacing: 12px;
+  font-weight: bold;
+  text-shadow: 0 0 30px #738ad0;
+}
+
+.subtitle {
+  color: #b7c8ec;
+  font-size: 17px;
+  letter-spacing: 3px;
+  margin-top: 5px;
+}
+
+.intro {
+  max-width: 700px;
+  margin-top: 28px;
+  color: #d1d9ee;
+  font-size: 16px;
+}
+
+.nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 30px;
+}
+
+.nav a {
+  border: 1px solid #52648c;
+  border-radius: 30px;
+  padding: 8px 17px;
+  color: #dbe5ff;
+  font-size: 13px;
+  transition: .3s;
+}
+
+.nav a:hover {
+  background: #263d6b;
+  border-color: #9db9f4;
+}
+
+main {
+  max-width: 1150px;
+  margin: auto;
+  padding: 35px 18px 70px;
+}
+
+.section-title {
+  text-align: center;
+  margin: 35px 0 25px;
+}
+
+.section-title h2 {
+  color: #e2d4a3;
+  font-size: 27px;
+  letter-spacing: 2px;
+}
+
+.section-title p {
+  color: #99a9c8;
+  font-size: 14px;
+  margin-top: 7px;
+}
+
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+  gap: 22px;
+}
+
+.card {
+  overflow: hidden;
+  border: 1px solid #293653;
+  border-radius: 16px;
+  background: #10182b;
+  box-shadow: 0 10px 30px #0005;
+  transition: transform .3s, border-color .3s;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  border-color: #849bc9;
+}
+
+.card-image {
+  display: block;
+  width: 100%;
+  height: 225px;
+  background: #050914;
+  overflow: hidden;
+}
+
+.card-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform .5s;
+}
+
+.card:hover .card-image img {
+  transform: scale(1.05);
+}
+
+.fallback {
+  display: none;
+  width: 100%;
+  height: 225px;
+  place-items: center;
+  color: #9eaccb;
+  background: #10182b;
+  text-align: center;
+  padding: 20px;
+}
+
+.card-content {
+  padding: 18px;
+}
+
+.card h3 {
+  color: #e5d6a5;
+  font-size: 20px;
+  margin-bottom: 8px;
+}
+
+.card p {
+  color: #b6c1d9;
+  font-size: 14px;
+}
+
+.credit {
+  display: inline-block;
+  margin-top: 13px;
+  color: #8daeea;
+  font-size: 12px;
+}
+
+.moon-list {
+  margin-top: 15px;
+  padding-left: 20px;
+  color: #c3cee4;
+  font-size: 13px;
+}
+
+.moon-list li {
+  margin: 5px 0;
+}
+
+.dream {
+  text-align: center;
+  margin-top: 65px;
+  padding: 35px 20px;
+  border: 1px solid #48577b;
+  border-radius: 18px;
+  background:
+    radial-gradient(ellipse at center,
+    #1c3157, #10182b 75%);
+}
+
+.dream h2 {
+  color: #e6d6a5;
+  font-size: 25px;
+  margin-bottom: 12px;
+}
+
+.dream p {
+  max-width: 650px;
+  margin: auto;
+  color: #c1cce3;
+}
+
+.dream .stars {
+  font-size: 30px;
+  margin-bottom: 12px;
+  color: #d7c58c;
+}
+
+footer {
+  padding: 30px 15px;
+  text-align: center;
+  background: #040711;
+  border-top: 1px solid #27334e;
+  color: #8795b0;
+  font-size: 13px;
+}
+
+footer strong {
+  color: #d6c58e;
+  letter-spacing: 3px;
+}
+
+@media(max-width: 600px) {
+  header {
+    min-height: 390px;
+    padding: 55px 15px;
+  }
+
+  .logo {
+    letter-spacing: 7px;
+  }
+
+  .gallery {
+    grid-template-columns: 1fr;
+  }
+
+  .card-image {
+    height: 230px;
+  }
+
+  .section-title h2 {
+    font-size: 23px;
+  }
 }
 </style>
 </head>
 
 <body>
 
-<nav>
- <div class="logo">SORENA</div>
- <a href="#support">SUPPORT THE DREAM ✦</a>
-</nav>
+<header>
 
-<header class="hero">
- <div class="stars"></div>
- <div class="hero-content">
-  <div class="eyebrow">A JOURNEY INTO THE UNKNOWN</div>
-  <h1>SORENA</h1>
-  <h2>A Dream Beyond the Stars</h2>
-  <p>One dream. One telescope. An endless universe.</p>
-  <a class="gold" href="#dream">DISCOVER OUR DREAM</a>
- </div>
+  <div class="logo">SORENA</div>
+
+  <div class="subtitle">BEYOND THE STARS</div>
+
+  <p class="intro">
+    A dream of exploring the universe through a telescope.
+    Discover distant galaxies, mysterious moons and the
+    extraordinary beauty of our cosmic neighborhood.
+  </p>
+
+  <nav class="nav">
+    <a href="#galaxies">Galaxies</a>
+    <a href="#saturn">Saturn</a>
+    <a href="#moon">The Moon</a>
+    <a href="#jupiter">Jupiter</a>
+    <a href="#dream">Our Dream</a>
+  </nav>
+
 </header>
 
-<section id="dream">
- <div class="intro">
-  <h2 class="section-title">Our Dream</h2>
-  <p>
-   SORENA is a personal Bitcoin donation project
-   created to make a dream come true:
-   exploring the universe through a telescope.
-  </p>
-  <p>
-   From the Moon to distant galaxies,
-   every contribution brings this dream
-   one step closer.
-  </p>
- </div>
+<main>
 
- <div class="gallery">
+  <!-- GALAXIES -->
 
-  <article class="planet">
-   <img
-    src="https://photojournal.jpl.nasa.gov/jpeg/PIA15416.jpg"
-    alt="Andromeda Galaxy"
-    loading="lazy">
-   <div class="planet-info">
-    <h3>Andromeda Galaxy</h3>
+  <section id="galaxies">
+
+    <div class="section-title">
+      <h2>Beyond Our Galaxy</h2>
+      <p>Worlds beyond imagination</p>
+    </div>
+
+    <div class="gallery">
+
+      <article class="card">
+
+        <a class="card-image"
+           href="https://assets.science.nasa.gov/dynamicimage/assets/science/missions/hubble/releases/2026/07/STScI-01KXZZ6H029XBJTKYKRPARFJE9.jpg?fit=clip&h=2000&w=2000"
+           target="_blank" rel="noopener">
+
+          <img
+            src="https://assets.science.nasa.gov/dynamicimage/assets/science/missions/hubble/releases/2026/07/STScI-01KXZZ6H029XBJTKYKRPARFJE9.jpg?fit=clip&h=2000&w=2000"
+            alt="Andromeda Galaxy photographed by Hubble"
+            loading="lazy"
+            onerror="this.style.display='none';this.parentElement.nextElementSibling.style.display='grid';">
+
+        </a>
+
+        <div class="fallback">Image temporarily unavailable</div>
+
+        <div class="card-content">
+          <h3>Andromeda Galaxy</h3>
+          <p>
+            Our great galactic neighbor, located about
+            2.5 million light-years away. A magnificent
+            spiral galaxy observed by the Hubble Space Telescope.
+          </p>
+          <a class="credit"
+             href="https://science.nasa.gov/asset/hubble/andromeda-galaxy/"
+             target="_blank" rel="noopener">
+             NASA / ESA / Hubble — Image source ↗
+          </a>
+        </div>
+
+      </article>
+
+      <article class="card">
+
+        <a class="card-image"
+           href="https://images-assets.nasa.gov/image/PIA18913/PIA18913~small.jpg"
+           target="_blank" rel="noopener">
+
+          <img
+            src="https://images-assets.nasa.gov/image/PIA18913/PIA18913~small.jpg"
+            alt="Infrared all sky view of the Milky Way"
+            loading="lazy"
+            onerror="this.style.display='none';this.parentElement.nextElementSibling.style.display='grid';">
+
+        </a>
+
+        <div class="fallback">Image temporarily unavailable</div>
+
+        <div class="card-content">
+          <h3>The Milky Way</h3>
+          <p>
+            Our home galaxy, filled with billions of stars,
+            clouds of cosmic dust and mysterious regions
+            surrounding its brilliant center.
+          </p>
+          <a class="credit"
+             href="https://www.nasa.gov/milky-way/"
+             target="_blank" rel="noopener">
+             NASA — Image source ↗
+          </a>
+        </div>
+
+      </article>
+
+    </div>
+  </section>
+
+
+  <!-- SATURN -->
+
+  <section id="saturn">
+
+    <div class="section-title">
+      <h2>The Rings of Saturn</h2>
+      <p>A masterpiece of the Solar System</p>
+    </div>
+
+    <div class="gallery">
+
+      <article class="card">
+
+        <a class="card-image"
+           href="https://d2pn8kiwq2w21t.cloudfront.net/original_images/jpegPIA07512.jpg"
+           target="_blank" rel="noopener">
+
+          <img
+            src="https://d2pn8kiwq2w21t.cloudfront.net/original_images/jpegPIA07512.jpg"
+            alt="Detailed close up of Saturn rings captured by Cassini"
+            loading="lazy"
+            onerror="this.style.display='none';this.parentElement.nextElementSibling.style.display='grid';">
+
+        </a>
+
+        <div class="fallback">Image temporarily unavailable</div>
+
+        <div class="card-content">
+          <h3>Saturn's Magnificent Rings</h3>
+          <p>
+            A breathtaking close-up of Saturn's ring system.
+            The Cassini spacecraft revealed intricate patterns,
+            gaps and waves in these icy structures.
+          </p>
+          <a class="credit"
+             href="https://www.jpl.nasa.gov/images/pia07512-scanning-the-rings/"
+             target="_blank" rel="noopener">
+             NASA / JPL / Cassini — Image source ↗
+          </a>
+        </div>
+
+      </article>
+
+    </div>
+  </section>
+
+
+  <!-- MOON -->
+
+  <section id="moon">
+
+    <div class="section-title">
+      <h2>The Mysterious Moon</h2>
+      <p>Explore craters, mountains and ancient landscapes</p>
+    </div>
+
+    <div class="gallery">
+
+      <article class="card">
+
+        <a class="card-image"
+           href="https://assets.science.nasa.gov/dynamicimage/assets/science/psd/earths-moon/daily-moon-guide/hotspots/22_Tycho_Crater_terrestrial.png?fit=clip&h=600&w=800"
+           target="_blank" rel="noopener">
+
+          <img
+            src="https://assets.science.nasa.gov/dynamicimage/assets/science/psd/earths-moon/daily-moon-guide/hotspots/22_Tycho_Crater_terrestrial.png?fit=clip&h=600&w=800"
+            alt="Tycho crater central peak on the Moon"
+            loading="lazy"
+            onerror="this.style.display='none';this.parentElement.nextElementSibling.style.display='grid';">
+
+        </a>
+
+        <div class="fallback">Image temporarily unavailable</div>
+
+        <div class="card-content">
+          <h3>Tycho Crater</h3>
+          <p>
+            One of the Moon's most spectacular impact craters,
+            famous for its central mountain peak and
+            dramatic surrounding terrain.
+          </p>
+          <a class="credit"
+             href="https://science.nasa.gov/moon/image-galleries/moonscapes/"
+             target="_blank" rel="noopener">
+             NASA / LRO — Image source ↗
+          </a>
+        </div>
+
+      </article>
+
+
+      <article class="card">
+
+        <a class="card-image"
+           href="https://assets.science.nasa.gov/dynamicimage/assets/science/psd/lunar-science/2023/08/shackleton-1.png?fit=clip&h=952&w=952"
+           target="_blank" rel="noopener">
+
+          <img
+            src="https://assets.science.nasa.gov/dynamicimage/assets/science/psd/lunar-science/2023/08/shackleton-1.png?fit=clip&h=952&w=952"
+            alt="Shackleton crater near the lunar south pole"
+            loading="lazy"
+            onerror="this.style.display='none';this.parentElement.nextElementSibling.style.display='grid';">
+
+        </a>
+
+        <div class="fallback">Image temporarily unavailable</div>
+
+        <div class="card-content">
+          <h3>Shackleton Crater</h3>
+          <p>
+            A fascinating crater near the lunar south pole.
+            Its permanently shadowed interior is one of
+            the most intriguing places on the Moon.
+          </p>
+          <a class="credit"
+             href="https://science.nasa.gov/moon/image-galleries/moonscapes/"
+             target="_blank" rel="noopener">
+             NASA / LRO — Image source ↗
+          </a>
+        </div>
+
+      </article>
+
+
+      <article class="card">
+
+        <a class="card-image"
+           href="https://assets.science.nasa.gov/dynamicimage/assets/science/psd/lunar-science/2023/08/MalapertMassif-1.png?fit=clip&h=1024&w=1024"
+           target="_blank" rel="noopener">
+
+          <img
+            src="https://assets.science.nasa.gov/dynamicimage/assets/science/psd/lunar-science/2023/08/MalapertMassif-1.png?fit=clip&h=1024&w=1024"
+            alt="Malapert lunar mountain landscape"
+            loading="lazy"
+            onerror="this.style.display='none';this.parentElement.nextElementSibling.style.display='grid';">
+
+        </a>
+
+        <div class="fallback">Image temporarily unavailable</div>
+
+        <div class="card-content">
+          <h3>Malapert Massif</h3>
+          <p>
+            Rugged mountains and deep shadows reveal
+            the extraordinary landscape of the lunar south pole.
+          </p>
+          <a class="credit"
+             href="https://science.nasa.gov/moon/image-galleries/moonscapes/"
+             target="_blank" rel="noopener">
+             NASA / LRO — Image source ↗
+          </a>
+        </div>
+
+      </article>
+
+    </div>
+  </section>
+
+
+  <!-- JUPITER -->
+
+  <section id="jupiter">
+
+    <div class="section-title">
+      <h2>Jupiter's Fascinating Moons</h2>
+      <p>Four extraordinary worlds around a giant planet</p>
+    </div>
+
+    <div class="gallery">
+
+      <article class="card">
+
+        <a class="card-image"
+           href="https://science.nasa.gov/wp-content/uploads/2024/07/jupiter-moons-family-portrait.jpg"
+           target="_blank" rel="noopener">
+
+          <img
+            src="https://science.nasa.gov/wp-content/uploads/2024/07/jupiter-moons-family-portrait.jpg"
+            alt="Jupiter's four Galilean moons Io Europa Ganymede Callisto"
+            loading="lazy"
+            onerror="this.style.display='none';this.parentElement.nextElementSibling.style.display='grid';">
+
+        </a>
+
+        <div class="fallback">Image temporarily unavailable</div>
+
+        <div class="card-content">
+          <h3>The Galilean Moons</h3>
+
+          <p>
+            Four remarkable moons discovered by Galileo
+            in 1610. Each has a unique surface and
+            extraordinary scientific mysteries.
+          </p>
+
+          <ul class="moon-list">
+            <li><strong>Io:</strong> A world of active volcanoes.</li>
+            <li><strong>Europa:</strong> An icy world hiding a possible ocean.</li>
+            <li><strong>Ganymede:</strong> The largest moon in our Solar System.</li>
+            <li><strong>Callisto:</strong> An ancient world covered in craters.</li>
+          </ul>
+
+          <a class="credit"
+             href="https://science.nasa.gov/image-detail/jupiter-moons-family-portrait/"
+             target="_blank" rel="noopener">
+             NASA / New Horizons — Image source ↗
+          </a>
+        </div>
+
+      </article>
+
+    </div>
+  </section>
+
+
+  <!-- OUR DREAM -->
+
+  <section id="dream" class="dream">
+
+    <div class="stars">✦ ✧ ★ ✧ ✦</div>
+
+    <h2>Our Dream — SORENA</h2>
+
     <p>
-     Our magnificent galactic neighbor,
-     approximately 2.5 million light-years away.
+      The universe is vast, mysterious and beautiful.
+      Our dream is to explore its wonders through
+      our own telescope, discover distant worlds
+      and bring the beauty of the cosmos closer to us.
+
+      Every journey begins with a dream.
     </p>
-    <span class="tag">M31 · DEEP SPACE</span>
-   </div>
-  </article>
 
-  <article class="planet">
-   <img
-    src="https://images-assets.nasa.gov/image/AS08-12-2052/AS08-12-2052~orig.jpg"
-    alt="The Moon"
-    loading="lazy">
-   <div class="planet-info">
-    <h3>The Moon</h3>
-    <p>
-     Ancient craters, mountains and mysterious
-     landscapes waiting to be explored.
-    </p>
-    <span class="tag">LUNAR EXPLORATION</span>
-   </div>
-  </article>
+  </section>
 
-  <article class="planet">
-   <img
-    src="https://photojournal.jpl.nasa.gov/jpeg/PIA05421.jpg"
-    alt="Saturn and its rings"
-    loading="lazy">
-   <div class="planet-info">
-    <h3>Saturn</h3>
-    <p>
-     A world of magnificent rings,
-     distant moons and breathtaking beauty.
-    </p>
-    <span class="tag">THE RINGED PLANET</span>
-   </div>
-  </article>
-
-  <article class="planet">
-   <img
-    src="https://photojournal.jpl.nasa.gov/jpeg/PIA23606.jpg"
-    alt="Jupiter Great Red Spot"
-    loading="lazy">
-   <div class="planet-info">
-    <h3>Jupiter</h3>
-    <p>
-     A giant world of swirling clouds,
-     powerful storms and the Great Red Spot.
-    </p>
-    <span class="tag">THE GAS GIANT</span>
-   </div>
-  </article>
-
- </div>
-
- <div class="moons-heading">
-  <h2 class="section-title">The Four Galilean Moons</h2>
-  <p>
-   Four extraordinary worlds orbiting Jupiter.
-   Each one holds a different mystery.
-  </p>
- </div>
-
- <div class="gallery">
-
-  <article class="planet">
-   <img
-    src="https://photojournal.jpl.nasa.gov/jpeg/PIA01064.jpg"
-    alt="Io moon"
-    loading="lazy">
-   <div class="planet-info">
-    <h3>Io</h3>
-    <p>
-     A volcanic world with powerful eruptions
-     and a surface shaped by fire.
-    </p>
-    <span class="tag">THE VOLCANIC MOON</span>
-   </div>
-  </article>
-
-  <article class="planet">
-   <img
-    src="https://photojournal.jpl.nasa.gov/jpeg/PIA09246.jpg"
-    alt="Europa moon"
-    loading="lazy">
-   <div class="planet-info">
-    <h3>Europa</h3>
-    <p>
-     An icy world that may hide a vast
-     ocean beneath its frozen surface.
-    </p>
-    <span class="tag">THE HIDDEN OCEAN</span>
-   </div>
-  </article>
-
-  <article class="planet">
-   <img
-    src="https://photojournal.jpl.nasa.gov/jpeg/PIA02252.jpg"
-    alt="Ganymede moon"
-    loading="lazy">
-   <div class="planet-info">
-    <h3>Ganymede</h3>
-    <p>
-     The largest moon in our solar system,
-     even bigger than the planet Mercury.
-    </p>
-    <span class="tag">THE GIANT MOON</span>
-   </div>
-  </article>
-
-  <article class="planet">
-   <img
-    src="https://photojournal.jpl.nasa.gov/jpeg/PIA02253.jpg"
-    alt="Callisto moon"
-    loading="lazy">
-   <div class="planet-info">
-    <h3>Callisto</h3>
-    <p>
-
-<!-- MOON -->
-<img
-  src="https://d2pn8kiwq2w21t.cloudfront.net/original_images/jpegPIA00405.jpg"
-  alt="The Moon"
-  loading="lazy"
->
-
-<!-- JUPITER AND ITS MOONS -->
-<img
-  src="https://d2pn8kiwq2w21t.cloudfront.net/original_images/PIA25966.jpg"
-  alt="Jupiter and its moons"
-  loading="lazy"
->
-
-<!-- SATURN -->
-<img
-  src="https://d2pn8kiwq2w21t.cloudfront.net/original_images/jpegPIA18295.jpg"
-  alt="Saturn and its rings"
-  loading="lazy"
->
-
-<!-- ANDROMEDA GALAXY -->
-<img
-  src="https://d2pn8kiwq2w21t.cloudfront.net/original_images/jpegPIA25163.jpg"
-  alt="Andromeda Galaxy"
-  loading="lazy"
->
-
-<!-- JUPITER GALILEAN MOONS -->
-<img
-  src="https://science.nasa.gov/wp-content/uploads/2024/07/jupiter-moons-family-portrait.jpg"
-  alt="Io Europa Ganymede Callisto"
-  loading="lazy"
->
-
-
-<section class="dream">
- <div class="dream-inner">
-  <h2 class="section-title">A Universe of Possibilities</h2>
-  <p>
-   Every star tells a story.
-   Every planet holds a mystery.
-   And every journey begins with a dream.
-  </p>
-  <div class="quote">
-   "Look up. The universe is waiting."
-  </div>
- </div>
-</section>
-
-<section id="support">
- <div class="donation">
-  <h3>Support SORENA</h3>
-  <p>
-   Help make this dream of exploring the universe
-   through a telescope a reality.
-  </p>
-  <p>
-   Every contribution, no matter its size,
-   brings the dream closer.
-  </p>
-  <div class="status">
-   BITCOIN & LIGHTNING DONATIONS
-  </div>
-  <p>
-   Official donation options are being prepared.
-   Please check back soon.
-  </p>
-  <a class="gold" href="#dream">EXPLORE THE DREAM</a>
- </div>
-</section>
+</main>
 
 <footer>
- SORENA © 2026<br>
- <span>A Dream Beyond the Stars</span><br>
- Astronomy imagery credits: NASA / ESA / JPL
+  <strong>SORENA</strong>
+  <p>Beyond the Stars · Exploring the Universe</p>
+  <p>Images credited to NASA, JPL, ESA and their mission teams.</p>
 </footer>
 
 </body>
