@@ -55,7 +55,7 @@ main{max-width:1150px;margin:auto;padding:35px 18px 70px}
 .dream p{max-width:650px;margin:auto;color:#c1cce3}
 .dream .stars{font-size:30px;margin-bottom:12px;color:#d7c58c}
 
-/* SORENA BITCOIN DONATION */
+/* SORENA DONATIONS */
 #support{
 margin-top:60px;
 padding:45px 18px;
@@ -71,11 +71,16 @@ text-align:center;
 width:230px;height:230px;background:white;border-radius:12px;
 padding:14px;margin:20px auto;display:flex;align-items:center;justify-content:center
 }
-#qrcode img{max-width:100%;height:auto;display:block}
+.qr-box img{max-width:100%;height:auto;display:block}
 .btc-address{
 max-width:650px;margin:15px auto;padding:15px;
 background:#070b19;border:1px solid #52648c;border-radius:10px;
 color:#f0d99e;font-family:monospace;font-size:13px;overflow-wrap:anywhere
+}
+.usdt-address{
+max-width:650px;margin:15px auto;padding:15px;
+background:#070b19;border:1px solid #4d927e;border-radius:10px;
+color:#9de0c6;font-family:monospace;font-size:13px;overflow-wrap:anywhere
 }
 .action-btn{
 display:inline-block;border:0;border-radius:30px;padding:12px 23px;
@@ -86,6 +91,10 @@ transition:.3s
 .copy-btn:hover{background:#f0dda9}
 .wallet-btn{background:#182b50;border:1px solid #d7c58c;color:#f0dda9}
 .wallet-btn:hover{background:#263d6b}
+.usdt-copy-btn{background:#80cdb1;color:#071b19}
+.usdt-copy-btn:hover{background:#a5e5ce}
+.usdt-wallet-btn{background:#123a36;border:1px solid #80cdb1;color:#a5e5ce}
+.usdt-wallet-btn:hover{background:#1b5148}
 .amount-options{
 display:grid;grid-template-columns:repeat(3,1fr);
 gap:12px;max-width:650px;margin:25px auto
@@ -102,6 +111,11 @@ border:1px solid #52648c;border-radius:12px;transition:.3s
 .security-note{
 max-width:650px;margin:25px auto 0;padding:14px;
 background:#070b19;border-radius:10px;color:#aeb6d1;font-size:12px
+}
+.network-note{
+max-width:650px;margin:20px auto 0;padding:14px;
+background:#071b19;border:1px solid #356c5c;border-radius:10px;
+color:#a5d9c8;font-size:12px
 }
 .lightning-note{margin-top:20px;color:#aeb6d1;font-size:12px}
 
@@ -138,7 +152,7 @@ extraordinary beauty of our cosmic neighborhood.
 <a href="#moon">The Moon</a>
 <a href="#jupiter">Jupiter</a>
 <a href="#dream">Our Dream</a>
-<a href="#support">Donate Bitcoin ✦</a>
+<a href="#support">Donate ✦</a>
 </nav>
 </header>
 
@@ -289,7 +303,7 @@ Every journey begins with a dream.
 </p>
 </section>
 
-<!-- BITCOIN DONATION -->
+<!-- DONATIONS -->
 <section id="support">
 
 <h2>Support the SORENA Dream</h2>
@@ -300,6 +314,7 @@ through a telescope a reality.
 Every contribution brings the universe closer.
 </p>
 
+<!-- BITCOIN -->
 <div class="donation-label">BITCOIN DONATIONS · BTC</div>
 
 <p class="custom-note">
@@ -316,7 +331,7 @@ Scan the QR code to send any amount of Bitcoin.
 13Rd5b4yc1yobtM3ciWtNzJA1Jo6wBzhGt
 </div>
 
-<button class="action-btn copy-btn" onclick="copyAddress()">
+<button class="action-btn copy-btn" onclick="copyBTCAddress()">
 COPY BITCOIN ADDRESS
 </button>
 
@@ -325,7 +340,7 @@ href="bitcoin:13Rd5b4yc1yobtM3ciWtNzJA1Jo6wBzhGt">
 OPEN YOUR BITCOIN WALLET
 </a>
 
-<div class="donation-label">SUGGESTED DONATION AMOUNTS</div>
+<div class="donation-label">SUGGESTED BITCOIN AMOUNTS</div>
 
 <p class="custom-note">
 Choose one of the suggested amounts or send any amount
@@ -376,6 +391,49 @@ Always verify the Bitcoin address before sending.
 Bitcoin transactions are irreversible.
 </div>
 
+<!-- USDT TRC20 -->
+<div class="donation-label">TETHER DONATIONS · USDT</div>
+
+<p class="custom-note">
+You can also support the SORENA dream with USDT.
+Please use the TRON (TRC20) network only.
+</p>
+
+<div class="qr-box">
+<div id="usdtqrcode"></div>
+</div>
+
+<p class="custom-note">Your USDT donation address · TRON (TRC20)</p>
+
+<div class="usdt-address" id="usdtAddress">
+TD7tafvMvTqeFEUJmCMkshDnVZQyGatrsM
+</div>
+
+<button class="action-btn usdt-copy-btn" onclick="copyUSDTAddress()">
+COPY USDT ADDRESS
+</button>
+
+<a class="action-btn usdt-wallet-btn"
+href="https://www.tronlink.org/"
+target="_blank" rel="noopener noreferrer">
+OPEN TRON WALLET
+</a>
+
+<div class="network-note">
+<strong>IMPORTANT NETWORK NOTICE</strong>
+<br><br>
+Send USDT using the TRON (TRC20) network only.
+Do not send USDT using ERC20, BEP20 or any other network.
+Sending through the wrong network may result in permanent loss of funds.
+</div>
+
+<div class="security-note">
+SORENA will never ask for your private keys,
+wallet password or recovery phrase.
+Only send funds after verifying the address and network.
+Cryptocurrency transactions are irreversible.
+</div>
+
 </section>
 
 </main>
@@ -388,26 +446,29 @@ Bitcoin transactions are irreversible.
 
 <script>
 const btcAddress = "13Rd5b4yc1yobtM3ciWtNzJA1Jo6wBzhGt";
+const usdtAddress = "TD7tafvMvTqeFEUJmCMkshDnVZQyGatrsM";
 
-function copyAddress() {
+function copyText(text, label) {
   if (navigator.clipboard && window.isSecureContext) {
-    navigator.clipboard.writeText(btcAddress)
-      .then(() => alert("Bitcoin address copied!"))
-      .catch(() => fallbackCopy());
+    navigator.clipboard.writeText(text)
+      .then(() => alert(label + " address copied!"))
+      .catch(() => fallbackCopy(text, label));
   } else {
-    fallbackCopy();
+    fallbackCopy(text, label);
   }
 }
 
-function fallbackCopy() {
+function fallbackCopy(text, label) {
   const field = document.createElement("textarea");
-  field.value = btcAddress;
+  field.value = text;
+  field.style.position = "fixed";
+  field.style.opacity = "0";
   document.body.appendChild(field);
   field.select();
 
   try {
     document.execCommand("copy");
-    alert("Bitcoin address copied!");
+    alert(label + " address copied!");
   } catch (error) {
     alert("Please copy the address manually.");
   }
@@ -415,7 +476,16 @@ function fallbackCopy() {
   document.body.removeChild(field);
 }
 
+function copyBTCAddress() {
+  copyText(btcAddress, "Bitcoin");
+}
+
+function copyUSDTAddress() {
+  copyText(usdtAddress, "USDT");
+}
+
 const qrContainer = document.getElementById("qrcode");
+const usdtQrContainer = document.getElementById("usdtqrcode");
 
 if (typeof QRCode !== "undefined") {
   new QRCode(qrContainer, {
@@ -426,10 +496,23 @@ if (typeof QRCode !== "undefined") {
     colorLight: "#ffffff",
     correctLevel: QRCode.CorrectLevel.M
   });
+
+  new QRCode(usdtQrContainer, {
+    text: usdtAddress,
+    width: 200,
+    height: 200,
+    colorDark: "#000000",
+    colorLight: "#ffffff",
+    correctLevel: QRCode.CorrectLevel.M
+  });
 } else {
   qrContainer.textContent = "QR code unavailable. Please use the address below.";
   qrContainer.style.color = "#000";
   qrContainer.style.fontSize = "12px";
+
+  usdtQrContainer.textContent = "QR code unavailable. Please use the address below.";
+  usdtQrContainer.style.color = "#000";
+  usdtQrContainer.style.fontSize = "12px";
 }
 </script>
 
