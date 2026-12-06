@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://sorena-project.github.io/sorena/sitemap.xml
